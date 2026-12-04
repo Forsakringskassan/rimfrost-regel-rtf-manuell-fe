@@ -103,7 +103,7 @@ onMounted(async () => {
         <template #label><span>Organisationsnamn</span></template>
         <template #default>
           <span>{{
-            store.uppgift?.kund.anstallning?.organisationsnamn ?? "Missing"
+            store.uppgift?.kund.anstallning?.organisationsnamn ?? "Uppgift saknas"
           }}</span>
         </template>
       </f-static-field>

@@ -61,7 +61,7 @@ Varje fält i BFF:ens `GetTaskResponse` och var det visas:
 | `ersattningar[].omfattning_procent` | Omfattning |
 | `ersattningar[].belopp` | Belopp |
 | `ersattningar[].berakningsgrund` | Beräkningsgrund, när den finns (null tills beloppet beräknats) |
-| `ersattningar[].beslutsutfall` | Förvalt Godkänd/Avslag vid JA/NEJ; FU (ej beslutat) ger inget förval |
+| `ersattningar[].beslutsutfall` | Förvalt Godkänd/Avslag vid JA/NEJ; FU (ej beslutat) förväljs inte och skickas inte tillbaka; handläggaren måste välja |
 | `ersattningar[].avslagsanledning` | Avslagsanledning, när den finns |
 
 ## Kafka-integration
