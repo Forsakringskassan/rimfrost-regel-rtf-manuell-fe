@@ -36,9 +36,14 @@ const handleTooltipOpen = () => {
   }
 };
 
+// Stops the 403 retries in fetchUppgiftInformation when the portal unmounts
+// this view, so a late answer never lands in the shared store.
+const laddning = new AbortController();
+onUnmounted(() => laddning.abort());
+
 onMounted(async () => {
   isInfoLoading.value = true;
-  await fetchUppgiftInformation(handlaggningId ?? "");
+  await fetchUppgiftInformation(handlaggningId ?? "", laddning.signal);
   isInfoLoading.value = false;
 });
 </script>
