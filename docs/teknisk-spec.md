@@ -42,6 +42,28 @@ tidigare hämtat underlag rensas ur storen (RTFF-NFR-01.4).
 Fristående (`npm run dev`/`preview`) finns ingen portal. Då används `VITE_DEV_AUTHORIZATION`
 eller `RUNTIME_DEV_AUTHORIZATION` som token.
 
+## Visade fält (RTFF-FR-01.5)
+
+Varje fält i BFF:ens `GetTaskResponse` och var det visas:
+
+| Fält | Visas som |
+|---|---|
+| `handlaggning_id` | Visas inte (tekniskt id) |
+| `kund.fornamn`, `kund.efternamn` | Kund |
+| `kund.kon` | Kön (Man/Kvinna) |
+| `kund.anstallning.organisationsnamn` | Organisationsnamn |
+| `kund.anstallning.organisationsnummer` | Organisationsnummer |
+| `kund.anstallning.arbetstid_procent` | Arbetstid |
+| `kund.anstallning.anstallningsdag`, `sista_anstallningsdag` | Anställningsperiod ("tills vidare" när sista dag saknas) |
+| `ersattningar[].ersattning_id` | Visas inte (tekniskt id, skickas tillbaka vid klarmarkering) |
+| `ersattningar[].ersattningstyp` | Visas inte (id utan namn i svaret) |
+| `ersattningar[].from`, `tom` | Datum |
+| `ersattningar[].omfattning_procent` | Omfattning |
+| `ersattningar[].belopp` | Belopp |
+| `ersattningar[].berakningsgrund` | Beräkningsgrund, när den finns (null tills beloppet beräknats) |
+| `ersattningar[].beslutsutfall` | Förvalt Godkänd/Avslag vid JA/NEJ; FU (ej beslutat) ger inget förval |
+| `ersattningar[].avslagsanledning` | Avslagsanledning, när den finns |
+
 ## Kafka-integration
 
 Ingen. Mikrofrontenden har ingen meddelandeintegration.

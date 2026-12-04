@@ -27,6 +27,11 @@ RTF Manuell Frontend är en mikrofrontend som implementerar handläggarens manue
 - **RTFF-FR-01.3** Om underlaget inte kan hämtas ska ett tydligt felmeddelande visas istället
   för formuläret.
 - **RTFF-FR-01.4** Handläggaren ska kunna öppna en hjälptext som beskriver uppgiftstypen.
+- **RTFF-FR-01.5** Gränssnittet ska visa alla kund- och sakuppgifter som RTF Manuell BFF
+  returnerar: kundens namn och kön, arbetsgivarens namn och organisationsnummer,
+  arbetstid och anställningsperiod, samt för varje ersättningsperiod belopp och, när de finns,
+  beräkningsgrund och avslagsanledning. Tekniska id:n (handläggnings-, ersättnings- och
+  ersättningstyp-id) visas inte. (DBG-FR-05.1, FKPOC-1575)
 
 ### RTFF-FR-02 — Besluta om ersättningsperioder
 
@@ -63,7 +68,7 @@ RTF Manuell Frontend är en mikrofrontend som implementerar handläggarens manue
 
 | API | Målgrupp | Specifikationsartefakt |
 |---|---|---|
-| RTF Manuell BFF REST-API | Denna mikrofrontend | Ingen dedikerad OpenAPI-specifikation för BFF-kontraktet |
+| RTF Manuell BFF REST-API | Denna mikrofrontend | `rimfrost-regel-rtf-manuell-bff-openapi` |
 
 ---
 
