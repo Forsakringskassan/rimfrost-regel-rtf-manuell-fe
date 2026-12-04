@@ -5,6 +5,7 @@ import { useProductStore } from "../stores/VAHStore";
 import { fetchUppgiftInformation } from "../utils/fetchUppgiftInformation";
 import { fetchUppgiftsbeskrivning } from "../utils/fetchUppgiftsbeskrivning";
 import ListaDatum from "./ListaDatum.vue";
+import { formatAnstallningsperiod, formatKon, formatProcent } from "../utils/format";
 
 // `authorization` is the logged-in handläggare's token from the portal
 // (PORT-FR-03.6/03.7): the full Authorization header value, sent unchanged
@@ -93,10 +94,43 @@ onMounted(async () => {
         </template>
       </f-static-field>
       <f-static-field>
+        <template #label><span>Kön</span></template>
+        <template #default>
+          <span>{{ formatKon(store.uppgift?.kund.kon) }}</span>
+        </template>
+      </f-static-field>
+      <f-static-field>
         <template #label><span>Organisationsnamn</span></template>
         <template #default>
           <span>{{
             store.uppgift?.kund.anstallning?.organisationsnamn ?? "Missing"
+          }}</span>
+        </template>
+      </f-static-field>
+      <f-static-field>
+        <template #label><span>Organisationsnummer</span></template>
+        <template #default>
+          <span>{{
+            store.uppgift?.kund.anstallning?.organisationsnummer ?? "Uppgift saknas"
+          }}</span>
+        </template>
+      </f-static-field>
+      <f-static-field>
+        <template #label><span>Arbetstid</span></template>
+        <template #default>
+          <span>{{
+            formatProcent(store.uppgift?.kund.anstallning?.arbetstid_procent)
+          }}</span>
+        </template>
+      </f-static-field>
+      <f-static-field>
+        <template #label><span>Anställningsperiod</span></template>
+        <template #default>
+          <span>{{
+            formatAnstallningsperiod(
+              store.uppgift?.kund.anstallning?.anstallningsdag,
+              store.uppgift?.kund.anstallning?.sista_anstallningsdag,
+            )
           }}</span>
         </template>
       </f-static-field>

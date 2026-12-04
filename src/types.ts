@@ -37,7 +37,9 @@ export interface Ersattningar {
   ersattningstyp: string;
   omfattning_procent: number;
   belopp: number;
-  berakningsgrund: number;
+  // Required in the BFF's OpenAPI but null in practice until the amount has
+  // been calculated (beraknaersattning runs after this rule).
+  berakningsgrund: number | null;
   beslutsutfall?: Beslutsutfall | null;
   from: string;
   tom: string;

@@ -4,6 +4,7 @@ import { FButton, FFieldset, FRadioField, FValidationForm } from "@fkui/vue";
 import { useProductStore } from "../stores/VAHStore";
 import type { Ersattningar } from "../types";
 import { setDone } from "../utils/setDone";
+import { formatKronor } from "../utils/format";
 
 const store = useProductStore();
 
@@ -65,6 +66,19 @@ function handleSubmit() {
               <div class="ersattning-info-item">
                 <p class="visual-label" data-label="Omfattning:"></p>
                 <span class="visual-value" :data-value="`${item.omfattning_procent ?? 100}%`"></span>
+              </div>
+              <div class="ersattning-info-item">
+                <p class="visual-label" data-label="Belopp:"></p>
+                <span>{{ formatKronor(item.belopp) }}</span>
+              </div>
+              <!-- Set first when the amount has been calculated, after this rule -->
+              <div v-if="item.berakningsgrund != null" class="ersattning-info-item">
+                <p class="visual-label" data-label="Beräkningsgrund:"></p>
+                <span>{{ formatKronor(item.berakningsgrund) }}</span>
+              </div>
+              <div v-if="item.avslagsanledning" class="ersattning-info-item">
+                <p class="visual-label" data-label="Avslagsanledning:"></p>
+                <span>{{ item.avslagsanledning }}</span>
               </div>
             </div>
           </template>
@@ -153,7 +167,7 @@ function handleSubmit() {
   flex-direction: column;
   width: fit-content;
   & p {
-    width: 6rem;
+    width: 9rem;
   }
 }
 
