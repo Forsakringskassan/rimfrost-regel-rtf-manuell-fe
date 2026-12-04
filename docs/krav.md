@@ -27,6 +27,11 @@ RTF Manuell Frontend är en mikrofrontend som implementerar handläggarens manue
 - **RTFF-FR-01.3** Om underlaget inte kan hämtas ska ett tydligt felmeddelande visas istället
   för formuläret.
 - **RTFF-FR-01.4** Handläggaren ska kunna öppna en hjälptext som beskriver uppgiftstypen.
+- **RTFF-FR-01.6** Svarar BFF:en 403 när uppgiften hämtas ska gränssnittet försöka igen med
+  stigande intervall i upp till 10 s och under tiden visa att uppgiften laddas, eftersom regeln
+  direkt efter "Hämta ny uppgift" ännu inte har fått tilldelningen från OUL. Består 403 efter
+  10 s visas felmeddelandet enligt RTFF-FR-01.3. 401 visas direkt, utan nya försök.
+  (DBG-FR-08.1, DBG-FR-08.2, FKPOC-1580)
 
 ### RTFF-FR-02 — Besluta om ersättningsperioder
 
