@@ -5,6 +5,7 @@ import {
   gotoApp,
   mockBffApis,
   mockUppgiftData,
+  mockUppgiftDataAllaFalt,
   setDevAuthorization,
   test,
 } from "./fixtures";
@@ -27,6 +28,45 @@ test.describe("VardAvHusdjur", () => {
     await expect(page.getByText("Lisa Tass")).toBeVisible();
     await expect(page.getByText("Region Dalarna")).toBeVisible();
     await expect(page.locator(".error-message")).not.toBeVisible();
+  });
+
+  // FKPOC-1575: every field the BFF sends that a handläggare needs is shown.
+  test("visar kön, anställning och ersättningens belopp", async ({ page }) => {
+    await mockBffApis(page);
+    await gotoApp(page);
+
+    const kundinfo = page.locator(".arende-information");
+    await expect(kundinfo.getByText("Kön", { exact: true })).toBeVisible();
+    await expect(kundinfo.getByText("Kvinna", { exact: true })).toBeVisible();
+    await expect(kundinfo.getByText("123456-7890")).toBeVisible();
+    await expect(kundinfo.getByText("Arbetstid", { exact: true })).toBeVisible();
+    await expect(kundinfo.getByText("100 %", { exact: true })).toBeVisible();
+    await expect(kundinfo.getByText("2022-09-10 – tills vidare")).toBeVisible();
+
+    const ersattning = page.locator(".ersattning-info-container");
+    await expect(ersattning.getByText(/^40\s000 kr$/)).toBeVisible();
+    // Not calculated yet, and not rejected, so neither row is shown
+    await expect(ersattning.locator('[data-label="Beräkningsgrund:"]')).toHaveCount(0);
+    await expect(ersattning.locator('[data-label="Avslagsanledning:"]')).toHaveCount(0);
+    // Technical ids are not shown
+    await expect(page.getByText(mockUppgiftData.ersattningar[0].ersattningstyp)).toHaveCount(0);
+    await expect(page.getByText(mockUppgiftData.handlaggning_id)).toHaveCount(0);
+  });
+
+  test("visar beräkningsgrund, avslagsanledning och sista anställningsdag när de finns", async ({
+    page,
+  }) => {
+    await mockBffApis(page, mockUppgiftDataAllaFalt);
+    await gotoApp(page);
+
+    const kundinfo = page.locator(".arende-information");
+    await expect(kundinfo.getByText("Man", { exact: true })).toBeVisible();
+    await expect(kundinfo.getByText("2022-09-10 – 2026-06-30")).toBeVisible();
+
+    const ersattning = page.locator(".ersattning-info-container");
+    await expect(ersattning.locator('[data-label="Beräkningsgrund:"]')).toHaveCount(1);
+    await expect(ersattning.getByText(/^1\s250 kr$/)).toBeVisible();
+    await expect(ersattning.getByText("Djuret var inte sjukt under perioden")).toBeVisible();
   });
 
   test("hämtar uppgiftsbeskrivning vid tooltip-klick", async ({ page }) => {

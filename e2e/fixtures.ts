@@ -25,20 +25,22 @@ export async function setDevAuthorization(page: Page, authorization: string) {
   });
 }
 
-// GetDataResponse shape, snake_case — passed through by the backend unchanged
-// (captured live against the local minikube regel-rtf-manuell service).
+// GetTaskResponse from rtf-manuell-bff (snake_case, see the BFF's OpenAPI and
+// GetTaskResponseMapper): kon is MAN/KVINNA, sista_anstallningsdag is null for
+// an ongoing employment, and berakningsgrund is null until the amount has been
+// calculated. ersattningstyp is an id, not a name.
 export const mockUppgiftData = {
   handlaggning_id: devHandlaggningId,
   kund: {
     fornamn: "Lisa",
     efternamn: "Tass",
-    kon: "K",
+    kon: "KVINNA",
     anstallning: {
       organisationsnummer: "123456-7890",
       organisationsnamn: "Region Dalarna",
       arbetstid_procent: 100,
       anstallningsdag: "2022-09-10",
-      sista_anstallningsdag: null,
+      sista_anstallningsdag: null as string | null,
     },
   },
   ersattningar: [
@@ -47,11 +49,33 @@ export const mockUppgiftData = {
       ersattningstyp: "042bd313-d5ef-4886-97c5-e0a1c828baca",
       omfattning_procent: 100,
       belopp: 40000,
-      berakningsgrund: null,
+      berakningsgrund: null as number | null,
       from: "2025-12-01",
       tom: "2025-12-31",
       beslutsutfall: "FU",
-      avslagsanledning: null,
+      avslagsanledning: null as string | null,
+    },
+  ],
+};
+
+// The optional fields filled in: an ended employment, a calculated amount and
+// an earlier rejection.
+export const mockUppgiftDataAllaFalt: typeof mockUppgiftData = {
+  ...mockUppgiftData,
+  kund: {
+    ...mockUppgiftData.kund,
+    kon: "MAN",
+    anstallning: {
+      ...mockUppgiftData.kund.anstallning,
+      sista_anstallningsdag: "2026-06-30",
+    },
+  },
+  ersattningar: [
+    {
+      ...mockUppgiftData.ersattningar[0],
+      berakningsgrund: 1250,
+      beslutsutfall: "NEJ",
+      avslagsanledning: "Djuret var inte sjukt under perioden",
     },
   ],
 };
