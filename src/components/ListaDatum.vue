@@ -4,6 +4,7 @@ import { FButton, FFieldset, FRadioField, FValidationForm } from "@fkui/vue";
 import { useProductStore } from "../stores/VAHStore";
 import type { Ersattningar } from "../types";
 import { setDone } from "../utils/setDone";
+import { formatKronor, formatProcent } from "../utils/format";
 
 const store = useProductStore();
 
@@ -15,7 +16,8 @@ watch(
   (ersattningar) => {
     if (ersattningar) {
       ersattningar.forEach((item: Ersattningar) => {
-        if (item.beslutsutfall) {
+        // FU (not decided yet) matches no radio button, so it is not preselected
+        if (item.beslutsutfall === "JA" || item.beslutsutfall === "NEJ") {
           selections[item.ersattning_id] = item.beslutsutfall as "JA" | "NEJ";
         }
       });
@@ -60,11 +62,24 @@ function handleSubmit() {
               <div class="ersattning-info-item">
                 <p class="visual-label" data-label="Datum:"></p>
                 <span>{{ item.from }}</span
-                ><span v-if="item.from != item.tom"> - {{ item.tom }}</span>
+                ><span v-if="item.from != item.tom"> – {{ item.tom }}</span>
               </div>
               <div class="ersattning-info-item">
                 <p class="visual-label" data-label="Omfattning:"></p>
-                <span class="visual-value" :data-value="`${item.omfattning_procent ?? 100}%`"></span>
+                <span class="visual-value" :data-value="formatProcent(item.omfattning_procent ?? 100)"></span>
+              </div>
+              <div class="ersattning-info-item">
+                <p class="visual-label" data-label="Belopp:"></p>
+                <span>{{ formatKronor(item.belopp) }}</span>
+              </div>
+              <!-- Set first when the amount has been calculated, after this rule -->
+              <div v-if="item.berakningsgrund != null" class="ersattning-info-item">
+                <p class="visual-label" data-label="Beräkningsgrund:"></p>
+                <span>{{ formatKronor(item.berakningsgrund) }}</span>
+              </div>
+              <div v-if="item.avslagsanledning" class="ersattning-info-item">
+                <p class="visual-label" data-label="Avslagsanledning:"></p>
+                <span>{{ item.avslagsanledning }}</span>
               </div>
             </div>
           </template>
@@ -153,7 +168,7 @@ function handleSubmit() {
   flex-direction: column;
   width: fit-content;
   & p {
-    width: 6rem;
+    width: 9rem;
   }
 }
 
