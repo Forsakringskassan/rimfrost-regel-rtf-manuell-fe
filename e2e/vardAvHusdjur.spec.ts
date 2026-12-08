@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test";
 import {
   devAuthorization,
   expect,
@@ -139,6 +140,67 @@ test.describe("VardAvHusdjur", () => {
     await expect(
       page.getByText("Kunde inte hämta uppgiftsdata. Försök igen senare."),
     ).toBeVisible({ timeout: 10_000 });
+  });
+
+  // RTFF-FR-01.6: direkt efter "Hämta ny uppgift" svarar BFF:en 403 tills regeln har
+  // fått tilldelningen från OUL. MFE:n försöker igen i upp till 10 s.
+  test.describe("403 direkt efter tilldelning", () => {
+    // Svarar 403 på de `antal403` första GET /api/task och sedan med uppgiften.
+    async function mockTask403(page: Page, antal403: number) {
+      let anrop = 0;
+      await page.route("**/api/task/**", async (route) => {
+        anrop += 1;
+        if (anrop <= antal403) {
+          await route.fulfill({ status: 403 });
+        } else {
+          await route.fulfill({ json: mockUppgiftData });
+        }
+      });
+      return () => anrop;
+    }
+
+    test("försöker igen och visar uppgiften utan felmeddelande", async ({ page }) => {
+      await mockBffApis(page);
+      const antalAnrop = await mockTask403(page, 2);
+      await page.goto("/");
+
+      await expect(page.getByText("Lisa Tass")).toBeVisible({ timeout: 10_000 });
+      expect(antalAnrop()).toBe(3);
+      await expect(page.locator(".error-message")).toHaveCount(0);
+    });
+
+    test("visar felmeddelandet när 403 består i 10 s", async ({ page }) => {
+      // Riktig tid: väntetiderna (500+1000+2000+3000+3500 ms) gör att testet tar ~10 s.
+      test.setTimeout(30_000);
+      await mockBffApis(page);
+      const antalAnrop = await mockTask403(page, Number.POSITIVE_INFINITY);
+      const start = Date.now();
+      await page.goto("/");
+
+      // Mitt i väntan: ännu inget fel, fler försök har gjorts.
+      await expect.poll(antalAnrop, { timeout: 5_000 }).toBeGreaterThanOrEqual(3);
+      await expect(page.locator(".error-message")).toHaveCount(0);
+
+      await expect(
+        page.getByText("Kunde inte hämta uppgiftsdata. Försök igen senare."),
+      ).toBeVisible({ timeout: 15_000 });
+      expect(Date.now() - start).toBeGreaterThanOrEqual(10_000);
+      expect(antalAnrop()).toBe(6);
+      await expect(page.getByText("Lisa Tass")).not.toBeVisible();
+    });
+
+    test("visar 401 direkt utan nya försök", async ({ page }) => {
+      await mockBffApis(page, { status: 401 });
+      let anrop = 0;
+      page.on("request", (req) => {
+        if (new URL(req.url()).pathname.startsWith("/api/task/")) anrop += 1;
+      });
+      await page.goto("/");
+
+      await expect(page.getByText(SAKNAR_BEHORIGHET)).toBeVisible();
+      await page.waitForTimeout(1_000);
+      expect(anrop).toBe(1);
+    });
   });
 
   test.describe("Authorization till BFF:en", () => {

@@ -32,6 +32,11 @@ RTF Manuell Frontend är en mikrofrontend som implementerar handläggarens manue
   arbetstid och anställningsperiod, samt för varje ersättningsperiod belopp och, när de finns,
   beräkningsgrund och avslagsanledning. Tekniska id:n (handläggnings-, ersättnings- och
   ersättningstyp-id) visas inte. (DBG-FR-05.1, FKPOC-1575)
+- **RTFF-FR-01.6** Svarar BFF:en 403 när uppgiften hämtas ska gränssnittet försöka igen med
+  stigande intervall i upp till 10 s och under tiden visa att uppgiften laddas, eftersom regeln
+  direkt efter "Hämta ny uppgift" ännu inte har fått tilldelningen från OUL. Består 403 efter
+  10 s visas felmeddelandet enligt RTFF-FR-01.3. 401 visas direkt, utan nya försök.
+  (DBG-FR-08.1, DBG-FR-08.2, FKPOC-1580)
 
 ### RTFF-FR-02 — Besluta om ersättningsperioder
 
