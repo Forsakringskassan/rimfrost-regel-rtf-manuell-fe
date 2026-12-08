@@ -2,6 +2,29 @@
 
 Changelog of rimfrost-regel-rtf-manuell-fe.
 
+## 0.1.0 (2026-12-08)
+
+### Features
+
+-  show all fields the BFF sends about the customer and ersättning (FKPOC-1575) ([2ddb6](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-fe/commit/2ddb68db92cbf21) LisaWedin_Ductus)  
+
+### Bug Fixes
+
+-  try the task again on 403 right after tilldelning (FKPOC-1580) ([e298b](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-fe/commit/e298b79379fca82) LisaWedin_Ductus)  
+-  address review comments (FKPOC-1575) ([8b502](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-fe/commit/8b5021771d1a680) LisaWedin_Ductus)  
+
+### Other changes
+
+**Merge branch 'feat/FKPOC-1575-visa-alla-bff-falt' into fix/FKPOC-1580-forsok-igen-vid-403**
+
+* # Conflicts: 
+* #	docs/krav.md 
+
+[614b8](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-fe/commit/614b82641e217a6) LisaWedin_Ductus *2026-12-07 13:30:50*
+
+
+## rimfrost-1_3 (2026-11-24)
+
 ## 0.0.6 (2026-11-24)
 
 ### Bug Fixes
@@ -12,8 +35,6 @@ Changelog of rimfrost-regel-rtf-manuell-fe.
 
 ### Other changes
 
-
-## rimfrost-1_3 (2026-11-23)
 
 ## 0.0.5 (2026-11-23)
 
