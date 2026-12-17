@@ -32,3 +32,6 @@ dist-ssr
 # Playwright
 test-results/
 playwright-report/
+
+# Generated from the BFF contract (npm run generate:api)
+src/generated/
