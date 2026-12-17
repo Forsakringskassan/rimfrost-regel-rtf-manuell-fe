@@ -67,6 +67,16 @@ RTF Manuell Frontend är en mikrofrontend som implementerar handläggarens manue
 - **RTFF-NFR-01.4** Saknas token ska inget anrop göras till BFF:en. Saknas token, eller avvisar
   BFF:en den (401), ska ett begripligt felmeddelande visas i stället för ärendeunderlaget.
 
+### RTFF-NFR-02 — FKUI-version och delade beroenden
+
+- **RTFF-NFR-02.1** Mikrofrontenden ska ange alla `@fkui/*`-paket (utom `@fkui/user-lib-design`,
+  som har egen versionsserie) med exakt samma version som handläggarportalen (i dag `6.65.0`)
+  och `vue` `^3.5.40`, så att det som byggs och testas här är samma version som körs i portalen.
+- **RTFF-NFR-02.2** Module federation-konfigurationen ska dela `@fkui/vue` som singleton med
+  `requiredVersion` `^6.65.0` och `vue` med `requiredVersion` `^3.5.40`.
+- **RTFF-NFR-02.3** Knappen "Klarmarkera" ska ange `size` och `variant`, som FKUI kräver sedan
+  6.52, och se ut som tidigare (medium, primary).
+
 ---
 
 ## API-gränssnitt (översikt)
