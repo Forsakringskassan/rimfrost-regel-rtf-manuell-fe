@@ -119,6 +119,24 @@ test.describe("VardAvHusdjur", () => {
     ]);
   });
 
+  // FKPOC-1646: FKUI 6.52+ kräver size/variant på FButton, annars tappar knappen stilen.
+  // Utseendet ska vara som före uppgraderingen: medium primary, radioknapparna på en rad.
+  test("visar Klarmarkera som FKUI-knapp och radioknapparna på en rad", async ({ page }) => {
+    await mockBffApis(page);
+    await gotoApp(page);
+
+    const klarmarkera = page.getByRole("button", { name: "Klarmarkera" });
+    await expect(klarmarkera).toHaveClass(/\bbutton--primary\b/);
+    await expect(klarmarkera).toHaveClass(/\bbutton--medium\b/);
+
+    const godkand = await page.getByText("Godkänd", { exact: true }).boundingBox();
+    const avslag = await page.getByText("Avslag", { exact: true }).boundingBox();
+    expect(godkand).not.toBeNull();
+    expect(avslag).not.toBeNull();
+    expect(Math.abs(godkand!.y - avslag!.y)).toBeLessThan(2);
+    expect(avslag!.x).toBeGreaterThan(godkand!.x);
+  });
+
   test("visar felmeddelande när patchErsattningar misslyckas", async ({ page }) => {
     await mockBffApis(page);
     await gotoApp(page);
