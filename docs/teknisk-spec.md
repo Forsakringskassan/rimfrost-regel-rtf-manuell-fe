@@ -19,7 +19,8 @@ src/
 
 ## API-specifikationer
 
-Ingen dedikerad OpenAPI-specifikation för BFF-kontraktet.
+Kontraktet finns i `rimfrost-regel-rtf-manuell-bff-openapi`. Typerna genereras från det med
+`npm run generate:api`.
 
 | Metod | Sökväg | Beskrivning |
 |---|---|---|
