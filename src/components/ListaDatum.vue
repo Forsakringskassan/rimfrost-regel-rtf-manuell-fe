@@ -113,7 +113,14 @@ function handleSubmit() {
       </div>
 
       <section ref="submitButton">
-        <f-button type="submit" :disabled="loading">Klarmarkera</f-button>
+        <f-button
+          type="submit"
+          size="medium"
+          variant="primary"
+          :disabled="loading"
+        >
+          Klarmarkera
+        </f-button>
       </section>
     </f-validation-form>
   </div>
