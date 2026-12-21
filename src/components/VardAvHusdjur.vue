@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from "vue";
 import { FStaticField, FTooltip, FLoader } from "@fkui/vue";
+import {
+  type StallningstagenKostnad,
+  VisaStallningstagnaKostnader,
+} from "@forsakringskassan/rimfrost-arende-vue";
 import { useProductStore } from "../stores/VAHStore";
 import { fetchUppgiftInformation } from "../utils/fetchUppgiftInformation";
 import { fetchUppgiftsbeskrivning } from "../utils/fetchUppgiftsbeskrivning";
@@ -29,6 +33,25 @@ watch(
 onUnmounted(() => store.setAuthorization(null));
 const isDescriptionFetched = ref(false);
 const isInfoLoading = ref(true);
+
+// Example values until the BFF sends ställningstagna kostnader.
+const stallningstagnaKostnader: StallningstagenKostnad[] = [
+  {
+    bedomdIKostnadTyp: "boendekostnad",
+    bedomdKostnadBelopp: 3500,
+    bedomdKostnadFrom: "2026-12-01",
+    bedomdkostnadTom: "2027-03-01",
+    periodisering: "månad",
+    bedomdKostnadDatum: "2026-11-24",
+  },
+  {
+    bedomdIKostnadTyp: "forsorjningskostnad",
+    bedomdKostnadBelopp: 5321,
+    bedomdKostnadFrom: "2026-12-01",
+    periodisering: "månad",
+    bedomdKostnadDatum: "2026-11-24",
+  },
+];
 
 const handleTooltipOpen = () => {
   if (!isDescriptionFetched.value && !store.descriptionLoading) {
@@ -151,6 +174,7 @@ onMounted(async () => {
           <span>012 345 67 89</span>
         </template>
       </f-static-field>
+      <VisaStallningstagnaKostnader :kostnader="stallningstagnaKostnader" />
       <ListaDatum />
     </div>
   </div>
