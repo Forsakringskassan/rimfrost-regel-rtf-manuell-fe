@@ -1,61 +1,16 @@
-export interface GetDataResponse {
-  handlaggning_id: string;
-  kund: Kund;
-  ersattningar: Ersattningar[];
-}
+// Generated from the BFF contract in rimfrost-regel-rtf-manuell-bff-openapi (npm run generate:api).
+// Exported here with readable names; the FE does not define its own copies of the contract.
+import type { components } from "./generated/bff";
 
-export interface PatchDataRequest {
-  ersattningId: string;
-  beslutsutfall: Beslutsutfall;
-  avslagsanledning?: string | null;
-  signera: boolean;
-}
+type Schemas = components["schemas"];
 
-export interface Kund {
-  fornamn: string;
-  efternamn: string;
-  kon: KonEnum;
-  anstallning: Anstallning;
-}
+export type GetTaskResponse = Schemas["GetTaskResponse"];
+export type Ersattning = Schemas["Ersattning"];
+export type PatchErsattningarRequest = Schemas["PatchErsattningarRequest"];
+export type Kon = Schemas["Kon"];
 
-export interface KundData {
-  handlaggning_id: string;
-  kund: Kund;
-  ersattningar: Ersattningar[];
-}
-
-export interface Anstallning {
-  anstallningsdag: string;
-  arbetstid_procent: number;
-  sista_anstallningsdag?: string | null;
-  organisationsnamn: string;
-  organisationsnummer: string;
-}
-
-export interface Ersattningar {
-  ersattning_id: string;
-  ersattningstyp: string;
-  omfattning_procent: number;
-  belopp: number;
-  // Required in the BFF's OpenAPI but null in practice until the amount has
-  // been calculated (beraknaersattning runs after this rule).
-  berakningsgrund: number | null;
-  beslutsutfall?: Beslutsutfall | null;
-  from: string;
-  tom: string;
-  avslagsanledning?: string | null;
-}
-
+// Values for code that needs them at runtime; satisfies keeps them in step with the contract.
 export const KonEnum = {
   MAN: "MAN",
   KVINNA: "KVINNA",
-};
-
-export const Beslutsutfall = {
-  JA: "JA",
-  NEJ: "NEJ",
-  FU: "FU",
-};
-
-export type KonEnum = (typeof KonEnum)[keyof typeof KonEnum];
-export type Beslutsutfall = (typeof Beslutsutfall)[keyof typeof Beslutsutfall];
+} as const satisfies Record<Kon, Kon>;

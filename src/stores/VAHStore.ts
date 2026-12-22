@@ -1,9 +1,9 @@
 import { defineStore } from "pinia";
-import type { GetDataResponse } from "../types.js";
+import type { GetTaskResponse } from "../types.js";
 
 export const useProductStore = defineStore("VAHStore", {
   state: () => ({
-    uppgift: null as GetDataResponse | null,
+    uppgift: null as GetTaskResponse | null,
     loading: false,
     error: null as string | null,
     uppgiftsbeskrivning: "",
@@ -13,7 +13,7 @@ export const useProductStore = defineStore("VAHStore", {
     authorization: null as string | null,
   }),
   actions: {
-    setUppgift(uppgift: GetDataResponse | null) {
+    setUppgift(uppgift: GetTaskResponse | null) {
       this.uppgift = uppgift;
       this.error = null;
     },

@@ -14,12 +14,13 @@ src/
 ├── components/
 │   └── ListaDatum.vue      # Formulär: ett beslut per ersättningsperiod
 ├── stores/                # Pinia: ärendeunderlag, felstatus, laddningsstatus
-└── types.ts                # Domänmodell (Kund, Anstallning, Ersattningar)
+└── types.ts                # Genererade typer från BFF:ens kontrakt med läsbara namn
 ```
 
 ## API-specifikationer
 
-Ingen dedikerad OpenAPI-specifikation för BFF-kontraktet.
+Kontraktet finns i `rimfrost-regel-rtf-manuell-bff-openapi`. Typerna genereras från det med
+`npm run generate:api`.
 
 | Metod | Sökväg | Beskrivning |
 |---|---|---|
@@ -60,7 +61,7 @@ Varje fält i BFF:ens `GetTaskResponse` och var det visas:
 | `ersattningar[].from`, `tom` | Datum |
 | `ersattningar[].omfattning_procent` | Omfattning |
 | `ersattningar[].belopp` | Belopp |
-| `ersattningar[].berakningsgrund` | Beräkningsgrund, när den finns (null tills beloppet beräknats) |
+| `ersattningar[].berakningsgrund` | Beräkningsgrund (0 när beloppet inte har beräknats) |
 | `ersattningar[].beslutsutfall` | Förvalt Godkänd/Avslag vid JA/NEJ; FU (ej beslutat) förväljs inte och skickas inte tillbaka; handläggaren måste välja |
 | `ersattningar[].avslagsanledning` | Avslagsanledning, när den finns |
 

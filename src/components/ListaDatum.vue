@@ -2,7 +2,7 @@
 import { reactive, ref, watch } from "vue";
 import { FButton, FFieldset, FRadioField, FValidationForm } from "@fkui/vue";
 import { useProductStore } from "../stores/VAHStore";
-import type { Ersattningar } from "../types";
+import type { Ersattning } from "../types";
 import { setDone } from "../utils/setDone";
 import { formatKronor, formatProcent } from "../utils/format";
 
@@ -15,7 +15,7 @@ watch(
   () => store.uppgift?.ersattningar,
   (ersattningar) => {
     if (ersattningar) {
-      ersattningar.forEach((item: Ersattningar) => {
+      ersattningar.forEach((item: Ersattning) => {
         // FU (not decided yet) matches no radio button, so it is not preselected
         if (item.beslutsutfall === "JA" || item.beslutsutfall === "NEJ") {
           selections[item.ersattning_id] = item.beslutsutfall as "JA" | "NEJ";
