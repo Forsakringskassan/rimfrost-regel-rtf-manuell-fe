@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { FStaticField, FTooltip, FLoader } from "@fkui/vue";
+import { VisaStallningstagnaKostnader } from "@forsakringskassan/rimfrost-arende-vue";
 import { useProductStore } from "../stores/VAHStore";
 import { fetchUppgiftInformation } from "../utils/fetchUppgiftInformation";
 import { fetchUppgiftsbeskrivning } from "../utils/fetchUppgiftsbeskrivning";
+import { genereraKostnader } from "../utils/genereraKostnader";
 import ListaDatum from "./ListaDatum.vue";
 import { formatAnstallningsperiod, formatKon, formatProcent } from "../utils/format";
 
@@ -29,6 +31,11 @@ watch(
 onUnmounted(() => store.setAuthorization(null));
 const isDescriptionFetched = ref(false);
 const isInfoLoading = ref(true);
+
+// Genereras från ärendets ersättningar tills BFF:en skickar riktiga kostnader.
+const stallningstagnaKostnader = computed(() =>
+  genereraKostnader(store.uppgift?.ersattningar ?? []),
+);
 
 const handleTooltipOpen = () => {
   if (!isDescriptionFetched.value && !store.descriptionLoading) {
@@ -151,6 +158,7 @@ onMounted(async () => {
           <span>012 345 67 89</span>
         </template>
       </f-static-field>
+      <VisaStallningstagnaKostnader :kostnader="stallningstagnaKostnader" />
       <ListaDatum />
     </div>
   </div>

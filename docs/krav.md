@@ -37,6 +37,9 @@ RTF Manuell Frontend är en mikrofrontend som implementerar handläggarens manue
   direkt efter "Hämta ny uppgift" ännu inte har fått tilldelningen från OUL. Består 403 efter
   10 s visas felmeddelandet enligt RTFF-FR-01.3. 401 visas direkt, utan nya försök.
   (DBG-FR-08.1, DBG-FR-08.2, FKPOC-1580)
+- **RTFF-FR-01.7** Gränssnittet ska visa handläggningens ställningstagna kostnader i en tabell
+  med komponenten `VisaStallningstagnaKostnader` från `rimfrost-arende-vue`. Tills RTF Manuell
+  BFF skickar kostnader visas exempelvärden. (FKPOC-1657)
 
 ### RTFF-FR-02 — Besluta om ersättningsperioder
 
