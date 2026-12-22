@@ -32,7 +32,7 @@
   },
   "devDependencies": {
     "@forsakringskassan/rimfrost-regel-rtf-manuell-bff-openapi": "https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-bff-openapi/releases/download/0.2.0/forsakringskassan-rimfrost-regel-rtf-manuell-bff-openapi-0.2.0.tgz",
-    "@module-federation/vite": "^1.15.2",
+    "@module-federation/vite": "^1.26.1",
     "@playwright/test": "^1.60.0",
     "@types/node": "^24.10.0",
     "@vitejs/plugin-vue": "^6.0.1",
