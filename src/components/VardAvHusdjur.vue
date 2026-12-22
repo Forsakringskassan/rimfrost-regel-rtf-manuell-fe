@@ -1,13 +1,11 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { FStaticField, FTooltip, FLoader } from "@fkui/vue";
-import {
-  type StallningstagenKostnad,
-  VisaStallningstagnaKostnader,
-} from "@forsakringskassan/rimfrost-arende-vue";
+import { VisaStallningstagnaKostnader } from "@forsakringskassan/rimfrost-arende-vue";
 import { useProductStore } from "../stores/VAHStore";
 import { fetchUppgiftInformation } from "../utils/fetchUppgiftInformation";
 import { fetchUppgiftsbeskrivning } from "../utils/fetchUppgiftsbeskrivning";
+import { genereraKostnader } from "../utils/genereraKostnader";
 import ListaDatum from "./ListaDatum.vue";
 import { formatAnstallningsperiod, formatKon, formatProcent } from "../utils/format";
 
@@ -34,24 +32,10 @@ onUnmounted(() => store.setAuthorization(null));
 const isDescriptionFetched = ref(false);
 const isInfoLoading = ref(true);
 
-// Example values until the BFF sends ställningstagna kostnader.
-const stallningstagnaKostnader: StallningstagenKostnad[] = [
-  {
-    bedomdIKostnadTyp: "boendekostnad",
-    bedomdKostnadBelopp: 3500,
-    bedomdKostnadFrom: "2026-12-01",
-    bedomdkostnadTom: "2027-03-01",
-    periodisering: "månad",
-    bedomdKostnadDatum: "2026-11-24",
-  },
-  {
-    bedomdIKostnadTyp: "forsorjningskostnad",
-    bedomdKostnadBelopp: 5321,
-    bedomdKostnadFrom: "2026-12-01",
-    periodisering: "månad",
-    bedomdKostnadDatum: "2026-11-24",
-  },
-];
+// Genereras från ärendets ersättningar tills BFF:en skickar riktiga kostnader.
+const stallningstagnaKostnader = computed(() =>
+  genereraKostnader(store.uppgift?.ersattningar ?? []),
+);
 
 const handleTooltipOpen = () => {
   if (!isDescriptionFetched.value && !store.descriptionLoading) {

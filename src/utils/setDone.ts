@@ -1,5 +1,6 @@
 import { useProductStore } from "../stores/VAHStore";
 import { bffFetch, SaknarBehorighetError, SAKNAR_BEHORIGHET_MEDDELANDE } from "./bffFetch";
+import type { PatchErsattningarRequest } from "../types";
 
 export async function setDone() {
     const store = useProductStore();
@@ -9,19 +10,29 @@ export async function setDone() {
         return;
     }
 
+    const ersattningar: PatchErsattningarRequest["ersattningar"] = [];
+    for (const e of store.uppgift.ersattningar) {
+        // The form requires a choice for every ersättning, so this only guards against a bug
+        if (!e.beslutsutfall) {
+            console.error(`Cannot set done: ersättning ${e.ersattning_id} has no beslutsutfall`);
+            store.setError("Kunde inte spara ersättningar. Försök igen senare.");
+            return;
+        }
+        ersattningar.push({
+            ersattningId: e.ersattning_id,
+            beslutsutfall: e.beslutsutfall,
+            avslagsanledning: e.avslagsanledning ?? null,
+        });
+    }
+    const body: PatchErsattningarRequest = { ersattningar };
+
     try {
         const response = await bffFetch(`/api/${store.uppgift.handlaggning_id}/patchErsattningar`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({
-                ersattningar: store.uppgift.ersattningar.map((e) => ({
-                    ersattningId: e.ersattning_id,
-                    beslutsutfall: e.beslutsutfall,
-                    avslagsanledning: e.avslagsanledning ?? null,
-                })),
-            }),
+            body: JSON.stringify(body),
         });
 
         if (!response.ok) {

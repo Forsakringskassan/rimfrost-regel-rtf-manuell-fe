@@ -1,12 +1,12 @@
-import type { Ersattningar } from "../types";
+import type { Ersattning } from "../types";
 
-export function sortDates(ersattningar: Ersattningar[]) {
+export function sortDates(ersattningar: Ersattning[]) {
     const sortedDates = [...ersattningar].sort((a, b) => {
         return new Date(a.from).getTime() - new Date(b.from).getTime();
     });
 
-    const result: Ersattningar[][] = [];
-    let currentGroup: Ersattningar[] = [];
+    const result: Ersattning[][] = [];
+    let currentGroup: Ersattning[] = [];
 
     for (let i = 0; i < sortedDates.length; i++) {
         const current = sortedDates[i];
