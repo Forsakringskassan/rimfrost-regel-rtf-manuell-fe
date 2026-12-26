@@ -28,7 +28,7 @@
     "@fkui/vue": "6.65.0",
     "pinia": "^3.0.4",
     "vue": "^3.5.40",
-    "vue-router": "^4.6.3"
+    "vue-router": "^5.0.0"
   },
   "devDependencies": {
     "@forsakringskassan/rimfrost-regel-rtf-manuell-bff-openapi": "https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-bff-openapi/releases/download/0.2.0/forsakringskassan-rimfrost-regel-rtf-manuell-bff-openapi-0.2.0.tgz",
