@@ -39,7 +39,8 @@ RTF Manuell Frontend är en mikrofrontend som implementerar handläggarens manue
   (DBG-FR-08.1, DBG-FR-08.2, FKPOC-1580)
 - **RTFF-FR-01.7** Gränssnittet ska visa handläggningens ställningstagna kostnader i en tabell
   med komponenten `VisaStallningstagnaKostnader` från `rimfrost-arende-vue`. Tills RTF Manuell
-  BFF skickar kostnader visas exempelvärden. (FKPOC-1657)
+  BFF skickar kostnader visas mockade kostnader i Mimers datamodellform. Kostnader med
+  periodisering år (AR) visas inte ännu, eftersom komponenten saknar det värdet. (FKPOC-1657)
 
 ### RTFF-FR-02 — Besluta om ersättningsperioder
 
