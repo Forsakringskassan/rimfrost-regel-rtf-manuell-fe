@@ -69,8 +69,8 @@ test.describe("VardAvHusdjur", () => {
     await expect(ersattning.getByText("Djuret var inte sjukt under perioden")).toBeVisible();
   });
 
-  // FKPOC-1657: costs in the table are generated from the case's ersättningar, until the BFF sends them.
-  test("visar en kostnad per ersättning i ärendet", async ({ page }) => {
+  // FKPOC-1657: costs are mocked in Mimer's datamodel shape, until the BFF sends them.
+  test("visar mockade kostnader i Mimers form", async ({ page }) => {
     await mockBffApis(page);
     await gotoApp(page);
 
@@ -78,8 +78,10 @@ test.describe("VardAvHusdjur", () => {
       page.getByRole("heading", { name: "Ställningstagna kostnader", exact: true }),
     ).toBeVisible();
     const kostnader = page.locator('[data-test="kostnader-tabell"]');
-    await expect(kostnader.locator("tbody tr")).toHaveCount(1);
-    await expect(kostnader.getByRole("gridcell", { name: /^40\s000$/ })).toBeVisible();
+    await expect(kostnader.locator("tbody tr")).toHaveCount(2);
+    await expect(kostnader.getByRole("gridcell", { name: /^1\s550$/ })).toBeVisible();
+    await expect(kostnader.getByRole("gridcell", { name: "Engångskostnad" })).toBeVisible();
+    await expect(kostnader.getByRole("gridcell", { name: "Boendekostnad" })).toBeVisible();
   });
 
   test("hämtar uppgiftsbeskrivning vid tooltip-klick", async ({ page }) => {
