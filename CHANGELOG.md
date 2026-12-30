@@ -2,6 +2,30 @@
 
 Changelog of rimfrost-regel-rtf-manuell-fe.
 
+## 0.2.0 (2026-12-30)
+
+### Features
+
+-  använd genererade typer från BFF:ens kontrakt i stället för en handskriven types.ts (FKPOC-1585) ([f92c8](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-fe/commit/f92c8fbcae1e6ac) julolsso)  
+-  upgrade FKUI to 6.65.0 and vue to ^3.5.40 (FKPOC-1646) ([317af](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-fe/commit/317aff4cf6b016b) LisaWedin_Ductus)  
+
+### Bug Fixes
+
+-  **deps**  update @fkui packages to v6.66.1 (#65) ([9390e](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-fe/commit/9390e2912975bcf) renovate[bot])  
+-  generera package-lock.json på Linux så att sass finns med och npm ci går igenom (FKPOC-1585) ([2732a](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-fe/commit/2732a9a29d53a5d) julolsso)  
+
+### Dependency updates
+
+- update dependency @vitejs/plugin-vue to ^6.1.2 (#63) ([a9b1b](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-fe/commit/a9b1b5a155151aa) renovate[bot])  
+- update dependency vite to ^7.3.1 (#62) ([a5365](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-fe/commit/a53652b1f07b50c) renovate[bot])  
+- update dependency sass-embedded to ^1.109.0 (#49) ([fce77](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-fe/commit/fce7771962130e1) renovate[bot])  
+- update dependency @types/node to ^24.19.5 (#47) ([34905](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-fe/commit/34905c45d4a9032) renovate[bot])  
+- update dependency @playwright/test to ^1.63.0 (#50) ([21920](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-fe/commit/21920c7f288d204) renovate[bot])  
+- update dependency @module-federation/vite to ^1.26.1 (#46) ([6bad0](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-fe/commit/6bad0f1de2826b0) renovate[bot])  
+- update forsakringskassan/.github digest to 28e041c (#54) ([7210b](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-fe/commit/7210beb9f857e64) renovate[bot])  
+### Other changes
+
+
 ## 0.1.0 (2026-12-08)
 
 ### Features
